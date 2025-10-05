@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Interactive Portfolio</title>
+  <style>
+    /* ==== GLOBAL STYLES ==== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #0e0e0e;
+      color: #fff;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* ==== HEADER ==== */
+    header {
+      background: #1a1a1a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: #00bcd4;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    /* ==== HERO SECTION ==== */
+    #hero {
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(120deg, #0f0f0f, #1a1a1a);
+      animation: fadeIn 2s ease-in;
+    }
+
+    .hero-text h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: #00bcd4;
+    }
+
+    #viewWorkBtn {
+      margin-top: 1rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      background: #00bcd4;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    #viewWorkBtn:hover {
+      background: #0097a7;
+      transform: scale(1.05);
+    }
+
+    /* ==== SECTIONS ==== */
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #00bcd4;
+    }
+
+    /* ==== PROJECTS ==== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      background: #1c1c1c;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s forwards;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px rgba(0, 188, 212, 0.3);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .project-card h3 {
+      margin: 1rem 0 0.5rem;
+      font-size: 1.2rem;
+      color: #00bcd4;
+    }
+
+    .project-card p {
+      padding: 0 1rem 1rem;
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+
+    /* ==== ABOUT ==== */
+    #about p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #ddd;
+      font-size: 1.1rem;
+    }
+
+    /* ==== CONTACT ==== */
+    #contactForm {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    #contactForm input,
+    #contactForm textarea {
+      padding: 0.8rem;
+      border: none;
+      border-radius: 5px;
+      background: #1a1a1a;
+      color: #fff;
+      resize: none;
+    }
+
+    #contactForm button {
+      padding: 0.8rem;
+      border: none;
+      background: #00bcd4;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    #contactForm button:hover {
+      background: #0097a7;
+      transform: scale(1.05);
+    }
+
+    /* ==== FOOTER ==== */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #111;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* ==== ANIMATIONS ==== */
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.2rem; }
+      .hero-text h2 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>Work in Web Design</h1>
+    <nav>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero">
+    <div class="hero-text">
+      <h2>Hello, I'm <span class="highlight">Yashpal</span></h2>
+      <p>I build interactive, responsive, and beautiful web experiences.</p>
+      <button id="viewWorkBtn">View My Work</button>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section id="projects">
+    <h2>Featured Projects</h2>
+    <div class="projects-grid" id="projectGrid"></div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I'm a passionate front-end developer who loves transforming creative ideas into interactive digital experiences.
+      I specialize in HTML, CSS, and JavaScript, crafting elegant and high-performing web designs that users love.
+    </p>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2025 Alex's Portfolio | Built with ❤️ using HTML, CSS & JS</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Example projects (you can replace with your real ones)
+    const projects = [
+      {
+        title: "Modern Landing Page",
+        img: "https://picsum.photos/id/1015/600/400",
+        desc: "A sleek and modern landing page for startups."
+      },
+      {
+        title: "Portfolio Website",
+        img: "https://picsum.photos/id/1016/600/400",
+        desc: "Personal portfolio with smooth animations and responsive design."
+      },
+      {
+        title: "E-commerce Store",
+        img: "https://picsum.photos/id/1020/600/400",
+        desc: "A complete responsive online store layout."
+      },
+      
+      {
+        title: "Interactive Dashboard",
+        img: "https://picsum.photos/id/1039/600/400",
+        desc: "Data-driven dashboard with charts and interactivity."
+      },
+    ];
+
+    // Render projects dynamically
+    const projectGrid = document.getElementById("projectGrid");
+    projects.forEach((p, i) => {
+      const card = document.createElement("div");
+      card.classList.add("project-card");
+      card.style.animationDelay = `${i * 0.2}s`;
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.title}">
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+      `;
+      projectGrid.appendChild(card);
+    });
+
+    // Smooth scroll to projects
+    document.getElementById("viewWorkBtn").addEventListener("click", () => {
+      document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Form submission message
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("✅ Thanks for reaching out! I’ll get back to you soon.");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
